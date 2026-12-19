@@ -1,6 +1,6 @@
 # 星期五
 
-星期五是星河做的 Discord 機器人，身份組、log、歡迎／離開／加成通知、自動回覆、X／YouTube 追蹤、訊息/語音等級、精選牆、表情/貼圖統計、客服單、蜜罐防詐騙等功能，一個 `/manage` 面板全部設定，不用背一堆指令。
+星期五是星河做的 Discord 機器人，身份組、log、歡迎／離開／加成通知、自動回覆、X／YouTube 追蹤、訊息/語音等級、精選牆、表情/貼圖統計、訊息/語音排行、客服單、蜜罐防詐騙等功能，一個 `/manage` 面板全部設定，不用背一堆指令。
 
 - 文檔網站：https://xing-922.github.io/friday-bot/
 - 邀請星期五：https://discord.com/oauth2/authorize?client_id=1580559920116273218&permissions=10327144525022&scope=bot%20applications.commands
@@ -15,6 +15,7 @@
 - `/clear`、`/timeout`、`/kick`、`/ban`、`/giveaway` 管理指令
 - `/level` 訊息/語音等級、XP 進度與排行榜；`/memo` 備忘錄；`/timer` 計時器
 - `/emoji_count` 表情/貼圖使用次數統計與排行（全部歷史）
+- `/top` 訊息/語音排行（成員/頻道，可選時間範圍）
 - `/link avatar`、`/link emoji` 與長按選單（頭像／表情／貼圖連結、AI 貓娘回覆）
 - `/toggle_visibility` 設定一般回覆公開或只有自己看得到
 
