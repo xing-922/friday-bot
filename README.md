@@ -15,7 +15,7 @@
 - `/clear`、`/timeout`、`/kick`、`/ban`、`/giveaway` 管理指令
 - `/level` 訊息/語音等級、XP 進度與排行榜；`/memo` 備忘錄；`/timer` 計時器
 - `/emoji_count` 表情/貼圖使用次數統計與排行（全部歷史）
-- `/top` 訊息/語音排行（成員/頻道，可選時間範圍）
+- `/top` 訊息/語音排行（成員/頻道，可選時間範圍和單頻道，不選看全部）
 - `/link avatar`、`/link emoji` 與長按選單（頭像／表情／貼圖連結、AI 貓娘回覆）
 - `/toggle_visibility` 設定一般回覆公開或只有自己看得到
 
