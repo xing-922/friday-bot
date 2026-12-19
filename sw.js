@@ -1,8 +1,9 @@
-const CACHE='friday-bot-v2';
+const CACHE='friday-bot-v3';
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
   const keys=await caches.keys();
-  await Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)));
+  // 同網域還有個人頁面／貓戰／杖劍，只清星期五自己的舊快取
+  await Promise.all(keys.filter(k=>k.startsWith('friday-bot-')&&k!==CACHE).map(k=>caches.delete(k)));
   await clients.claim();
 })()));
 self.addEventListener('fetch',e=>{
