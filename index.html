@@ -15,10 +15,12 @@
 <meta property="og:url" content="https://xing-922.github.io/friday-bot/">
 <meta property="og:image" content="https://cdn.discordapp.com/avatars/1580559920116273218/5532766fe7b81c88c102e3034d9f59d2.png?size=512">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#9db8ff">
+<meta name="theme-color" content="#0d1117">
 <link rel="stylesheet" href="https://ui.master.co/base.css">
 <link rel="stylesheet" href="https://ui.master.co/standalone.css">
 <style>
+/* CSS 圖層順序（後蓋前）：1 基礎 → 2 GitBook 閱讀版面 → 3 Markdown 文件版面 → 4 星河統一深色（#xinghe-unified）。
+   修規則請改回所屬圖層，不要再疊新圖層；已刪除被後層完全覆蓋的死規則（舊 1024px 側欄、1320px toc）。 */
 :root{color-scheme:light dark;--accent:#5865f2;--bg:light-dark(#f6f7fb,#14151a);--surface:light-dark(#ffffff,#1f2129);--surface2:light-dark(#eef0f7,#262933);--text:light-dark(#1b1d24,#eceef4);--muted:light-dark(#5b5f6b,#a6abb8);--border:light-dark(#e2e4ee,#333745)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -26,7 +28,7 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans
 a{color:var(--accent)}
 header.site{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
 .bar{max-width:980px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:800;font-size:1.15rem;white-space:nowrap}
+.brand{display:flex;align-items:center;min-height:44px;gap:10px;text-decoration:none;color:var(--text);font-weight:800;font-size:1.15rem;white-space:nowrap}
 .burger{flex:0 0 auto;width:44px;height:44px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:var(--surface);border:1px solid var(--border);border-radius:12px;cursor:pointer;padding:0}
 .burger span{display:block;width:20px;height:2px;border-radius:2px;background:var(--text)}
 .burger:hover{border-color:var(--accent)}
@@ -38,7 +40,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,.drawer::-webkit-scrollbar{displ
 .drawer.open{transform:translateX(0)}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 10px;padding-bottom:12px;border-bottom:1px solid var(--border)}
 .drawer-head strong{font-size:1.55rem;font-weight:800;letter-spacing:.02em;line-height:1.2}
-.drawer-close{width:40px;height:40px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:1.1rem;cursor:pointer}
+.drawer-close{width:44px;height:44px;flex:0 0 auto;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:1.1rem;cursor:pointer}
 .drawer h3{margin:22px 4px 8px;font-size:1.08rem;font-weight:800;color:var(--text);line-height:1.3}
 .drawer h4{margin:14px 4px 4px;font-size:.95rem;color:var(--muted);font-weight:700;line-height:1.35}
 .drawer a{display:block;text-decoration:none;color:var(--text);font-weight:500;font-size:.92rem;padding:10px 12px 10px 18px;border-radius:12px;line-height:1.4}
@@ -103,12 +105,6 @@ main.turn{animation:pageIn .25s ease}
 @media(max-width:560px){.hero h1{font-size:2.1rem}.grid{grid-template-columns:1fr}main{padding-top:18px}}
 .hero-actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.25rem}
 .hero-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.4rem;border-radius:999px;font-weight:700;text-decoration:none}
-@media(min-width:1024px){
-  header.site,.burger,.drawer-close,.overlay{display:none!important}
-  .drawer{transform:none;width:320px;box-shadow:none;background:var(--bg);padding:22px 18px 32px}
-  main,footer{margin-left:320px;max-width:1180px}
-  main{padding-top:34px}
-}
 .drawer h3,.drawer h4{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .drawer h3::after,.drawer h4::after{content:"⌄";color:var(--muted);font-size:1rem;line-height:1;transition:transform .15s}
 .drawer h3.collapsed::after,.drawer h4.collapsed::after{transform:rotate(-90deg)}
@@ -122,12 +118,12 @@ header.site{height:64px;background:var(--bg)}
 .bar{max-width:none;height:64px;padding:0 28px;gap:28px}
 .brand{font-size:1.25rem;font-weight:750}
 .top-search{margin:0 auto;width:min(560px,46vw);position:relative}
-.top-search input{width:100%;height:42px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);padding:0 74px 0 38px;font-size:.95rem;outline:none}
-.top-search input:focus{border-color:var(--accent)}
+.top-search input{width:100%;height:44px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);padding:0 74px 0 38px;font-size:.95rem;outline:none}
+.top-search input:focus{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
 .top-search::before{content:"⌕";position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:1.15rem}
 .top-search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--muted);font:12px system-ui;border:1px solid var(--border);border-radius:5px;padding:2px 6px;background:var(--surface2)}
 .lang{color:var(--muted);font-size:.92rem;white-space:nowrap}
-.dev-home{margin-left:auto;font-size:13px;color:#4a9eff;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}.dev-home:active,.dev-home:focus{color:#4a9eff;outline:none}
+.dev-home{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 2px;font-size:13px;color:#4a9eff;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}.dev-home:active{color:#4a9eff}
 a{-webkit-tap-highlight-color:transparent}
 .drawer{background:var(--bg);border-right:1px solid var(--border);box-shadow:none;padding:24px 28px 36px}
 .drawer-head{border-bottom:0;margin-bottom:4px}
@@ -145,7 +141,7 @@ main{max-width:860px;padding:42px 36px 80px}
 .features{justify-content:flex-start}
 .features .badge{background:transparent;border-color:var(--border);border-radius:7px;padding:4px 10px;font-size:.85rem;color:var(--muted)}
 .hero-actions{justify-content:flex-start}
-.hero-btn{border-radius:8px;min-height:42px;padding:.55rem 1.1rem}
+.hero-btn{border-radius:8px;min-height:48px;padding:.55rem 1.1rem}
 .home-cards{grid-template-columns:1fr;gap:0;margin-top:34px;border-top:1px solid var(--border)}
 a.home-card{background:transparent;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:20px 2px}
 a.home-card:hover{transform:none;border-color:var(--border)}
@@ -160,7 +156,9 @@ h2.page-title,.policy h2.policy-title{font-size:2.45rem;line-height:1.2;margin:8
 .cmd .card-title code{background:transparent;border:0;padding:0;font-size:1.12rem;color:var(--text)}
 .cmd .badge{background:transparent;border-radius:6px;padding:2px 8px}
 ul.params{border-top:0;padding-top:4px}
-.search{display:none}
+/* 搜尋框：手機／平板用頁內框，桌機用頂部框，避免兩個同時出現（舊版兩邊都藏，手機沒得搜） */
+.search{display:block;min-height:48px;font-size:16px}
+@media(min-width:1024px){.search{display:none}}
 .cat-nav-btn{background:transparent;border-radius:8px}
 .toc{display:none}
 @media(min-width:1024px){
@@ -171,23 +169,17 @@ ul.params{border-top:0;padding-top:4px}
   main,footer{margin-left:300px;max-width:900px}
   main{padding-top:48px}
 }
-@media(min-width:1320px){
-  main,footer{margin-right:270px}
-  .toc{display:block;position:fixed;top:108px;right:34px;width:215px;max-height:calc(100vh - 140px);overflow-y:auto;scrollbar-width:none}
-  .toc::-webkit-scrollbar{display:none}
-  .toc h3{font-size:.86rem;font-weight:600;color:var(--muted);margin:0 0 14px}
-  .toc a{display:block;color:var(--muted);text-decoration:none;font-size:.9rem;line-height:1.45;padding:6px 0}
-  .toc a:hover,.toc a.active{color:var(--accent)}
-}
 @media(max-width:1023px){.top-search,.lang{display:none}.bar{padding:0 16px}}
 @media(max-width:560px){main{padding:28px 20px 64px}.hero h1{font-size:2.25rem}h2.page-title,.policy h2.policy-title{font-size:2rem}.doc-section>h2{font-size:1.65rem}}
 
 /* Markdown-style document layout */
 .btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);background:transparent;color:var(--text);text-decoration:none;cursor:pointer}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+/* 邀請按鈕：白字對比 #4a9eff 只有 2.75:1，改深藍 #1668dc 為 5.19:1（連結色不動，深底上仍清楚） */
+.btn.primary{background:#1668dc;border-color:#1668dc;color:#fff}
+.btn.primary:hover{background:#125cb8;border-color:#125cb8}
 .drawer{font-size:14px;line-height:1.55}
-.drawer h3,.drawer h4{font-size:14px!important;line-height:1.5;margin-top:18px}
-.drawer a{font-size:14px!important;padding:6px 14px;line-height:1.55}
+.drawer h3,.drawer h4{font-size:14px!important;line-height:1.5;margin-top:18px;min-height:44px}
+.drawer a{font-size:14px!important;padding:10px 14px;line-height:1.55;display:flex;align-items:center;min-height:44px}
 main{font-size:16px}
 .doc-section>h2{font-size:2.15rem;font-weight:750;letter-spacing:-.02em;margin:4px 0 14px}
 .doc-section>.muted{font-size:1rem;line-height:1.75;margin-bottom:10px}
@@ -203,20 +195,19 @@ ul.params li{display:list-item!important;font-size:.95rem;line-height:1.7;color:
 ul.params li code{display:inline-block;background:var(--surface2)!important;border:1px solid var(--border)!important;border-radius:6px;padding:0 7px;color:var(--text)!important;font-size:.88em}
 .usage{font-size:.95rem;line-height:1.7;margin-top:14px}
 .accordion-item{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 0}
-.accordion-trigger{cursor:pointer;font-weight:650}
+.accordion-trigger{cursor:pointer;font-weight:650;display:flex;align-items:center;min-height:44px}
 .accordion-chevron{width:16px;height:16px;vertical-align:-3px;margin-left:6px}
 @media(min-width:1180px){
   main,footer{margin-right:270px}
   .toc{display:block;position:fixed;top:108px;right:34px;width:215px;max-height:calc(100vh - 140px);overflow-y:auto;scrollbar-width:none}
   .toc::-webkit-scrollbar{display:none}
   .toc h3{font-size:.86rem;font-weight:600;color:var(--muted);margin:0 0 14px}
-  .toc a{display:block;color:var(--muted);text-decoration:none;font-size:.9rem;line-height:1.45;padding:6px 0}
+  .toc a{display:flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;font-size:.9rem;line-height:1.45;padding:6px 0}
   .toc a:hover,.toc a.active{color:var(--accent)}
 }
 .cmd,a.home-card,.policy h2,.doc-section{scroll-margin-top:88px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#9db8ff">
 <style id="xinghe-unified">
 /* 星河四站統一設計（2026-12-17）：同一套變數與元件外觀 */
 :root{color-scheme:dark;--xh-bg:#0d1117;--xh-card:#161b22;--xh-border:#2a3340;--xh-text:#e6edf3;--xh-muted:#9aa7b4;--xh-accent:#4a9eff;
@@ -226,7 +217,9 @@ ul.params li code{display:inline-block;background:var(--surface2)!important;bord
 html{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 body{background:var(--xh-bg)!important;color:var(--xh-text)!important;font-family:system-ui,"Noto Sans TC",sans-serif!important;font-size:14px;line-height:1.55}
 a{color:var(--xh-accent);-webkit-tap-highlight-color:transparent}
-a:active,a:focus,button:active,button:focus{outline:none}
+a:active,button:active{outline:none}
+:focus-visible{outline:2px solid var(--xh-accent);outline-offset:2px}
+main:focus{outline:none}
 button,.btn{border-radius:8px!important;-webkit-tap-highlight-color:transparent}
 .card,.tlcard{background:var(--xh-card)!important;background-image:none!important;color:var(--xh-text)!important;border:1px solid var(--xh-border)!important;border-radius:12px!important;box-shadow:none!important}
 .card:active,.card:focus{border-color:var(--xh-border)!important;outline:none}
@@ -255,15 +248,16 @@ code{color:var(--xh-accent)}
 <body>
 <header class="site">
   <div class="bar">
-    <button type="button" class="burger" id="burger" aria-label="打開選單" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+    <button type="button" class="burger" id="burger" aria-label="打開選單" aria-expanded="false" aria-controls="drawer" aria-haspopup="dialog"><span></span><span></span><span></span></button>
     <a class="brand" href="#home">星期五</a><div class="top-search"><input id="top-search" type="search" placeholder="搜尋..." aria-label="搜尋指令"><kbd>Ctrl K</kbd></div><span class="lang">◎ 繁體中文</span><a class="dev-home" href="https://xing-922.github.io/">開發者主頁</a>
   </div>
 </header>
-<div class="overlay" id="overlay"></div>
-<nav class="drawer" id="drawer" aria-label="選單">
+<div class="overlay" id="overlay" aria-hidden="true"></div>
+<nav class="drawer" id="drawer" aria-label="選單" aria-hidden="true">
   <div class="drawer-head"><strong>星期五</strong><button type="button" class="drawer-close" id="drawer-close" aria-label="關閉選單">✕</button></div>
   <h3>頁面</h3>
   <a href="#home" data-page="home">首頁</a>
+  <a href="#commands" data-page="commands">指令總覽</a>
   <a href="#privacy" data-page="privacy">隱私權政策</a>
   <a href="#terms" data-page="terms">服務條款</a>
   <h3>指令分類</h3>
@@ -289,7 +283,7 @@ code{color:var(--xh-accent)}
   <a href="#variables" data-cat="variables">訊息變數</a>
 </nav>
 <aside class="toc" id="toc" aria-label="本頁內容"></aside>
-<main id="book">
+<main id="book" tabindex="-1">
 <p id="book-progress" class="book-progress" aria-live="polite"></p>
 
 <section class="page" id="home">
@@ -309,16 +303,16 @@ code{color:var(--xh-accent)}
     <a class="home-card" href="#privacy"><strong>隱私權政策</strong><span>星期五收集哪些資料、如何使用</span></a>
     <a class="home-card" href="#terms"><strong>服務條款</strong><span>使用星期五前請先閱讀</span></a>
   </div>
-<nav class="cat-nav" aria-label="上下頁"><span class="cat-nav-spacer"></span><a class="btn cat-nav-btn next" href="#privacy"><span class="cat-nav-dir">下一頁 →</span><span class="cat-nav-name">隱私權政策</span></a></nav>
+<nav class="cat-nav" aria-label="上下頁"><span class="cat-nav-spacer"></span><a class="btn cat-nav-btn next" href="#commands"><span class="cat-nav-dir">下一頁 →</span><span class="cat-nav-name">指令總覽</span></a></nav>
 </section>
 
 <section class="page" id="commands">
   <h2 class="page-title">指令總覽</h2>
   <p class="muted">全部 105 項：一般指令、管理指令、長按選單、/info 查看選單，以及 /manage 裡的 12 個管理面板。輸入 /manage 後先看設定總覽，再選面板和頁面照畫面填。</p>
-  <input id="search" class="search" type="search" placeholder="搜尋指令或功能，例如：抽獎、身份組、追蹤" aria-label="搜尋指令">
+  <input id="search" class="search" type="search" placeholder="搜尋指令或功能，例如：help、抽獎 身份組" aria-label="搜尋指令" autocomplete="off" enterkeyhint="search">
   <p id="cat-progress" class="cat-progress" aria-live="polite"></p>
   <p id="empty" class="muted hidden">找不到符合的指令，換個關鍵字試試。</p>
-<section id="general" class="doc-section"><h2>一般指令</h2><p class="muted">所有人都能用。備忘錄、計時器等個人指令，個人安裝後在私訊也能用。</p><div class="grid"><article class="card cmd" data-cat="general" data-text="/help查看你能用的指令，依分類顯示；管理面板只列你能用的所有人 直接輸入，選分類看general"><header class="card-header"><h3 class="card-title"><code>/help</code></h3><p class="card-description">查看你能用的指令，依分類顯示；管理面板只列你能用的</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><span>直接輸入，選分類看</span></li></ul></div></article><article class="card cmd" data-cat="general" data-text="/ping看連線延遲、回應延遲和上線時間所有人 直接輸入general"><header class="card-header"><h3 class="card-title"><code>/ping</code></h3><p class="card-description">看連線延遲、回應延遲和上線時間</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><span>直接輸入</span></li></ul></div></article><article class="card cmd" data-cat="general" data-text="/toggle_visibility設定一般回覆公開顯示，或只有自己看得到所有人public 開＝公開，關＝只有自己general"><header class="card-header"><h3 class="card-title"><code>/toggle_visibility</code></h3><p class="card-description">設定一般回覆公開顯示，或只有自己看得到</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><code>public</code><span>開＝公開，關＝只有自己</span></li></ul></div></article><article class="card cmd" data-cat="general" data-text="/user_info查看使用者資訊所有人member 不填查自己general"><header class="card-header"><h3 class="card-title"><code>/user_info</code></h3><p class="card-description">查看使用者資訊</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><code>member</code><span>不填查自己</span></li></ul></div></article><article class="card cmd" data-cat="general" data-text="/timer計時器，時間到提醒你所有人when 多久後提醒：30、10分鐘、2小時、1天2小時（純數字=分鐘）；也可 14:30、2026-12-25 20:00，1秒～30天 content 提醒內容 where 這個頻道／私訊我general"><header class="card-header"><h3 class="card-title"><code>/timer</code></h3><p class="card-description">計時器，時間到提醒你</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><code>when</code><span>多久後提醒：30、10分鐘、2小時、1天2小時（純數字=分鐘）；也可 14:30、2026-12-25 20:00，1秒～30天</span></li><li><code>content</code><span>提醒內容</span></li><li><code>where</code><span>這個頻道／私訊我</span></li></ul></div></article><article class="card cmd" data-cat="general" data-text="/memo打開備忘錄面板，可新增、編輯和刪除所有人（個人） 直接輸入；類別、條目和目前內容都能在面板裡編輯general"><header class="card-header"><h3 class="card-title"><code>/memo</code></h3><p class="card-description">打開備忘錄面板，可新增、編輯和刪除</p></header><div class="card-body"><span class="badge">所有人（個人）</span><ul class="params"><li><span>直接輸入；類別、條目和目前內容都能在面板裡編輯</span></li></ul></div></article><article class="card cmd" data-cat="general" data-text="/link avatar看頭像，預設伺服器頭像所有人user 不填看自己 global 開＝全域頭像general"><header class="card-header"><h3 class="card-title"><code>/link avatar</code></h3><p class="card-description">看頭像，預設伺服器頭像</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><code>user</code><span>不填看自己</span></li><li><code>global</code><span>開＝全域頭像</span></li></ul></div></article><article class="card cmd" data-cat="general" data-text="/link emoji取得自訂表情的圖片連結所有人emoji 自訂表情（一般 Unicode 表情沒有連結）general"><header class="card-header"><h3 class="card-title"><code>/link emoji</code></h3><p class="card-description">取得自訂表情的圖片連結</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><code>emoji</code><span>自訂表情（一般 Unicode 表情沒有連結）</span></li></ul></div></article><article class="card cmd" data-cat="general" data-text="/level看訊息/語音等級、XP 進度和排行榜所有人member 不填看自己 leaderboard 選填，選訊息排行榜／語音排行榜直接看排行榜，一頁 10 個可換頁；結果也可按「訊息榜」「語音榜」general"><header class="card-header"><h3 class="card-title"><code>/level</code></h3><p class="card-description">看訊息/語音等級、XP 進度和排行榜</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><code>member</code><span>不填看自己</span></li><li><code>leaderboard</code><span>選填，選訊息排行榜／語音排行榜直接看排行榜，一頁 10 個可換頁；結果也可按「訊息榜」「語音榜」</span></li></ul></div></article><article class="card cmd" data-cat="general" data-text="/emoji_count數表情/貼圖被用的次數（全部歷史）：訊息/反應總數和比例、前10使用者和前10頻道（訊息/反應分開）、本週和本月總數；背景慢慢掃全部歷史，沒掃完會顯示進度，反應前10也由背景逐則補齊；ranking 表情排行／貼圖排行最多最少各前10所有人emoji ranking 表情排行／貼圖排行 表情（貼上表情、選伺服器表情，或打 :名字:） sticker 貼圖（選本伺服器貼圖，或打貼圖名稱）；emoji、sticker、ranking 選一個填general"><header class="card-header"><h3 class="card-title"><code>/emoji_count</code></h3><p class="card-description">數表情/貼圖被用的次數（全部歷史）：訊息/反應總數和比例、前10使用者和前10頻道（訊息/反應分開）、本週和本月總數；ranking 選表情排行／貼圖排行，同頁看本伺服器最多和最少各前10（0 次的在最少欄排前面）；背景慢慢掃全部歷史（跟 /top 合併一次掃同時記兩邊），沒掃完會顯示進度，反應前10也由背景逐則補齊</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><code>emoji</code><span>表情（貼上表情、選伺服器表情，或打 :名字:）</span></li><li><code>sticker</code><span>貼圖（選本伺服器貼圖，或打貼圖名稱）</span></li><li><code>ranking</code><span>表情排行／貼圖排行，最多和最少各前10同頁顯示；emoji、sticker、ranking 選一個填</span></li></ul></div></article><article class="card cmd" data-cat="general" data-text="/top看訊息/語音排行：訊息最多成員、訊息最多頻道、語音最久成員、語音最久頻道，下拉切換，時間按鈕選近1天/7天/30天/全部/自訂天數，一頁10個兩欄可換頁；訊息背景掃全部歷史按天計數，語音時間從上線開始每分鐘累積所有人 channel 頻道，不選看全部；選了只看成員排行general"><header class="card-header"><h3 class="card-title"><code>/top</code></h3><p class="card-description">看訊息/語音排行：訊息最多成員、訊息最多頻道、語音最久成員、語音最久頻道；下拉切換，時間按鈕選近 1 天／7 天／30 天／全部（全部歷史）／自訂天數（預設近 7 天），一頁 10 個兩欄可換頁；可選單頻道，不選看全部；選了頻道只看成員排行（訊息最多成員／語音最久成員）。訊息背景掃全部歷史按天計數（跟表情統計合併一次掃同時記兩邊），沒掃完會顯示進度；語音時間從這版上線開始每分鐘累積，以前的沒有</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><code>channel</code><span>頻道，不選看全部；選了只算該頻道、只看成員排行</span></li></ul></div></article><article class="card cmd" data-cat="general" data-text="/info開啟查看選單所有人 用戶資訊、身份組資訊、伺服器資訊general"><header class="card-header"><h3 class="card-title"><code>/info</code></h3><p class="card-description">開啟查看選單</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><span>用戶資訊、身份組資訊、伺服器資訊</span></li></ul></div></article></div><nav class="cat-nav" aria-label="上下頁"><span class="cat-nav-spacer"></span><a class="btn cat-nav-btn next" href="#admin"><span class="cat-nav-dir">下一頁 →</span><span class="cat-nav-name">管理指令</span></a></nav></section>
+<section id="general" class="doc-section"><h2>一般指令</h2><p class="muted">所有人都能用。備忘錄、計時器等個人指令，個人安裝後在私訊也能用。</p><div class="grid"><article class="card cmd" data-cat="general" data-text="/help查看你能用的指令，依分類顯示；管理面板只列你能用的所有人 直接輸入，選分類看general"><header class="card-header"><h3 class="card-title"><code>/help</code></h3><p class="card-description">查看你能用的指令，依分類顯示；管理面板只列你能用的</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><span>直接輸入，選分類看</span></li></ul></div></article><article class="card cmd" data-cat="general" data-text="/ping看連線延遲、回應延遲和上線時間所有人 直接輸入general"><header class="card-header"><h3 class="card-title"><code>/ping</code></h3><p class="card-description">看連線延遲、回應延遲和上線時間</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><span>直接輸入</span></li></ul></div></article><article class="card cmd" data-cat="general" data-text="/toggle_visibility設定一般回覆公開顯示，或只有自己看得到所有人public 開＝公開，關＝只有自己general"><header class="card-header"><h3 class="card-title"><code>/toggle_visibility</code></h3><p class="card-description">設定一般回覆公開顯示，或只有自己看得到</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><code>public</code><span>開＝公開，關＝只有自己</span></li></ul></div></article><article class="card cmd" data-cat="general" data-text="/user_info查看使用者資訊所有人member 不填查自己general"><header class="card-header"><h3 class="card-title"><code>/user_info</code></h3><p class="card-description">查看使用者資訊</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><code>member</code><span>不填查自己</span></li></ul></div></article><article class="card cmd" data-cat="general" data-text="/timer計時器，時間到提醒你所有人when 多久後提醒：30、10分鐘、2小時、1天2小時（純數字=分鐘）；也可 14:30、2026-12-25 20:00，1秒～30天 content 提醒內容 where 這個頻道／私訊我general"><header class="card-header"><h3 class="card-title"><code>/timer</code></h3><p class="card-description">計時器，時間到提醒你</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><code>when</code><span>多久後提醒：30、10分鐘、2小時、1天2小時（純數字=分鐘）；也可 14:30、2026-12-25 20:00，1秒～30天</span></li><li><code>content</code><span>提醒內容</span></li><li><code>where</code><span>這個頻道／私訊我</span></li></ul></div></article><article class="card cmd" data-cat="general" data-text="/memo打開備忘錄面板，可新增、編輯和刪除所有人（個人） 直接輸入；類別、條目和目前內容都能在面板裡編輯general"><header class="card-header"><h3 class="card-title"><code>/memo</code></h3><p class="card-description">打開備忘錄面板，可新增、編輯和刪除</p></header><div class="card-body"><span class="badge">所有人（個人）</span><ul class="params"><li><span>直接輸入；類別、條目和目前內容都能在面板裡編輯</span></li></ul></div></article><article class="card cmd" data-cat="general" data-text="/link avatar看頭像，預設伺服器頭像所有人user 不填看自己 global 開＝全域頭像general"><header class="card-header"><h3 class="card-title"><code>/link avatar</code></h3><p class="card-description">看頭像，預設伺服器頭像</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><code>user</code><span>不填看自己</span></li><li><code>global</code><span>開＝全域頭像</span></li></ul></div></article><article class="card cmd" data-cat="general" data-text="/link emoji取得自訂表情的圖片連結所有人emoji 自訂表情（一般 Unicode 表情沒有連結）general"><header class="card-header"><h3 class="card-title"><code>/link emoji</code></h3><p class="card-description">取得自訂表情的圖片連結</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><code>emoji</code><span>自訂表情（一般 Unicode 表情沒有連結）</span></li></ul></div></article><article class="card cmd" data-cat="general" data-text="/level看訊息/語音等級、XP 進度和排行榜所有人member 不填看自己 leaderboard 選填，選訊息排行榜／語音排行榜直接看排行榜，一頁 10 個可換頁；結果也可按「訊息榜」「語音榜」general"><header class="card-header"><h3 class="card-title"><code>/level</code></h3><p class="card-description">看訊息/語音等級、XP 進度和排行榜</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><code>member</code><span>不填看自己</span></li><li><code>leaderboard</code><span>選填，選訊息排行榜／語音排行榜直接看排行榜，一頁 10 個可換頁；結果也可按「訊息榜」「語音榜」</span></li></ul></div></article><article class="card cmd" data-cat="general" data-text="/emoji_count數表情/貼圖被用的次數（全部歷史）：訊息/反應總數和比例、前10使用者和前10頻道（訊息/反應分開）、本週和本月總數；背景慢慢掃全部歷史，沒掃完會顯示進度，反應前10也由背景逐則補齊；ranking 表情排行／貼圖排行最多最少各前10所有人emoji ranking 表情排行／貼圖排行 表情（貼上表情、選伺服器表情，或打 :名字:） sticker 貼圖（選本伺服器貼圖，或打貼圖名稱）；emoji、sticker、ranking 選一個填general"><header class="card-header"><h3 class="card-title"><code>/emoji_count</code></h3><p class="card-description">數表情/貼圖被用的次數（全部歷史）：訊息/反應總數和比例、前10使用者和前10頻道（訊息/反應分開）、本週和本月總數；ranking 選表情排行／貼圖排行，同頁看本伺服器最多和最少各前10（0 次的在最少欄排前面）；背景慢慢掃全部歷史（跟 /top 合併一次掃同時記兩邊），沒掃完會顯示進度，反應前10也由背景逐則補齊</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><code>emoji</code><span>表情（貼上表情、選伺服器表情，或打 :名字:）</span></li><li><code>sticker</code><span>貼圖（選本伺服器貼圖，或打貼圖名稱）</span></li><li><code>ranking</code><span>表情排行／貼圖排行，最多和最少各前10同頁顯示；emoji、sticker、ranking 選一個填</span></li></ul></div></article><article class="card cmd" data-cat="general" data-text="/top看訊息/語音排行：訊息最多成員、訊息最多頻道、語音最久成員、語音最久頻道，下拉切換，時間按鈕選近1天/7天/30天/全部/自訂天數，一頁10個兩欄可換頁；訊息背景掃全部歷史按天計數，語音時間從上線開始每分鐘累積所有人 channel 頻道，不選看全部；選了只看成員排行general"><header class="card-header"><h3 class="card-title"><code>/top</code></h3><p class="card-description">看訊息/語音排行：訊息最多成員、訊息最多頻道、語音最久成員、語音最久頻道；下拉切換，時間按鈕選近 1 天／7 天／30 天／全部（全部歷史）／自訂天數（預設近 7 天），一頁 10 個兩欄可換頁；可選單頻道，不選看全部；選了頻道只看成員排行（訊息最多成員／語音最久成員）。訊息背景掃全部歷史按天計數（跟表情統計合併一次掃同時記兩邊），沒掃完會顯示進度；語音時間從這版上線開始每分鐘累積，以前的沒有</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><code>channel</code><span>頻道，不選看全部；選了只算該頻道、只看成員排行</span></li></ul></div></article><article class="card cmd" data-cat="general" data-text="/info開啟查看選單所有人 用戶資訊、身份組資訊、伺服器資訊general"><header class="card-header"><h3 class="card-title"><code>/info</code></h3><p class="card-description">開啟查看選單</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><span>用戶資訊、身份組資訊、伺服器資訊</span></li></ul></div></article></div><nav class="cat-nav" aria-label="上下頁"><a class="btn cat-nav-btn prev" href="#commands"><span class="cat-nav-dir">← 上一頁</span><span class="cat-nav-name">指令總覽</span></a><a class="btn cat-nav-btn next" href="#admin"><span class="cat-nav-dir">下一頁 →</span><span class="cat-nav-name">管理指令</span></a></nav></section>
 <section id="admin" class="doc-section"><h2>管理指令</h2><p class="muted">獨立管理指令不屬於面板授權；沒有對應 Discord 權限就不能用。</p><div class="grid"><article class="card cmd" data-cat="admin" data-text="/manage開啟管理面板所有人可開；依權限顯示 管理員看全部面板；有管理身份組權限的人看 權限以外的面板；被額外授權的人只看授權面板；沒授權不能看設定admin"><header class="card-header"><h3 class="card-title"><code>/manage</code></h3><p class="card-description">開啟管理面板</p></header><div class="card-body"><span class="badge">所有人可開；依權限顯示</span><ul class="params"><li><span>管理員看全部面板；有管理身份組權限的人看 權限以外的面板；被額外授權的人只看授權面板；沒授權不能看設定</span></li></ul></div></article><article class="card cmd" data-cat="admin" data-text="/giveaway開抽獎，按按鈕參加管理權限prize 獎品 duration 多久後結束：10、10分鐘、2小時、1天2小時（純數字=分鐘），最少1分鐘、最長30天，預設10分鐘 winners 得獎人數 1–20 required_role 限定身份組admin"><header class="card-header"><h3 class="card-title"><code>/giveaway</code></h3><p class="card-description">開抽獎，按按鈕參加</p></header><div class="card-body"><span class="badge">管理權限</span><ul class="params"><li><code>prize</code><span>獎品</span></li><li><code>duration</code><span>多久後結束：10、10分鐘、2小時、1天2小時（純數字=分鐘），最少1分鐘、最長30天，預設10分鐘</span></li><li><code>winners</code><span>得獎人數 1–20</span></li><li><code>required_role</code><span>限定身份組</span></li></ul></div></article><article class="card cmd" data-cat="admin" data-text="/clear一次刪除多則訊息管理員amount 數量 1–1000 user 只刪這個人，不填刪全部人admin"><header class="card-header"><h3 class="card-title"><code>/clear</code></h3><p class="card-description">一次刪除多則訊息</p></header><div class="card-body"><span class="badge">管理員</span><ul class="params"><li><code>amount</code><span>數量 1–1000</span></li><li><code>user</code><span>只刪這個人，不填刪全部人</span></li></ul></div></article><article class="card cmd" data-cat="admin" data-text="/history查看這個頻道被刪的訊息管理員一頁一則翻頁，可按公開把該頁發到頻道；每頻道保留最近 500 則admin"><header class="card-header"><h3 class="card-title"><code>/history</code></h3><p class="card-description">查看這個頻道被刪的訊息</p></header><div class="card-body"><span class="badge">管理員</span><ul class="params"><li><span>一頁一則翻頁，顯示作者、內容、附件、傳送與刪除時間</span></li><li><span>按「公開」把現在這頁發到頻道</span></li><li><span>每頻道保留最近 500 則</span></li></ul></div></article><article class="card cmd" data-cat="admin" data-text="/timeout禁言／解除禁言禁言權限member 成員 duration 禁言多久，預設1小時，10分鐘／1小時／1天／1週／自訂／解除 custom_duration 自訂多久：30、30分鐘、3小時、1天2小時（純數字=分鐘），1分鐘～28天（選自訂時填） reason 原因 notify 私訊通知admin"><header class="card-header"><h3 class="card-title"><code>/timeout</code></h3><p class="card-description">禁言／解除禁言</p></header><div class="card-body"><span class="badge">禁言權限</span><ul class="params"><li><code>member</code><span>成員</span></li><li><code>duration</code><span>禁言多久，預設1小時，10分鐘／1小時／1天／1週／自訂／解除</span></li><li><code>custom_duration</code><span>自訂多久：30、30分鐘、3小時、1天2小時（純數字=分鐘），1分鐘～28天（選自訂時填）</span></li><li><code>reason</code><span>原因</span></li><li><code>notify</code><span>私訊通知</span></li></ul></div></article><article class="card cmd" data-cat="admin" data-text="/kick踢出成員踢出權限member 成員 reason 原因 notify 私訊通知admin"><header class="card-header"><h3 class="card-title"><code>/kick</code></h3><p class="card-description">踢出成員</p></header><div class="card-body"><span class="badge">踢出權限</span><ul class="params"><li><code>member</code><span>成員</span></li><li><code>reason</code><span>原因</span></li><li><code>notify</code><span>私訊通知</span></li></ul></div></article><article class="card cmd" data-cat="admin" data-text="/ban停權成員停權權限member 成員 reason 原因 delete_messages 刪訊息天數 notify 私訊通知admin"><header class="card-header"><h3 class="card-title"><code>/ban</code></h3><p class="card-description">停權成員</p></header><div class="card-body"><span class="badge">停權權限</span><ul class="params"><li><code>member</code><span>成員</span></li><li><code>reason</code><span>原因</span></li><li><code>delete_messages</code><span>刪訊息天數</span></li><li><code>notify</code><span>私訊通知</span></li></ul></div></article><article class="card cmd" data-cat="admin" data-text="/say用機器人的身分發訊息管理權限content 內容 message_link 回覆的訊息連結 channel 頻道，不選用目前admin"><header class="card-header"><h3 class="card-title"><code>/say</code></h3><p class="card-description">用機器人的身分發訊息</p></header><div class="card-body"><span class="badge">管理權限</span><ul class="params"><li><code>content</code><span>內容</span></li><li><code>message_link</code><span>回覆的訊息連結</span></li><li><code>channel</code><span>頻道，不選用目前</span></li></ul></div></article><article class="card cmd" data-cat="admin" data-text="/react幫訊息加反應管理權限message_link 訊息連結 emoji 表情admin"><header class="card-header"><h3 class="card-title"><code>/react</code></h3><p class="card-description">幫訊息加反應</p></header><div class="card-body"><span class="badge">管理權限</span><ul class="params"><li><code>message_link</code><span>訊息連結</span></li><li><code>emoji</code><span>表情</span></li></ul></div></article></div><nav class="cat-nav" aria-label="上下頁"><a class="btn cat-nav-btn prev" href="#general"><span class="cat-nav-dir">← 上一頁</span><span class="cat-nav-name">一般指令</span></a><a class="btn cat-nav-btn next" href="#context"><span class="cat-nav-dir">下一頁 →</span><span class="cat-nav-name">長按選單</span></a></nav></section>
 <section id="context" class="doc-section"><h2>長按選單</h2><p class="muted">在訊息、使用者或表情上長按／右鍵使用。</p><div class="grid"><article class="card cmd" data-cat="context" data-text="頭像連結長按使用者 → 應用程式 → 頭像連結，取得頭像連結所有人 長按選單context"><header class="card-header"><h3 class="card-title"><code>頭像連結</code></h3><p class="card-description">長按使用者 → 應用程式 → 頭像連結，取得頭像連結</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><span>長按選單</span></li></ul></div></article><article class="card cmd" data-cat="context" data-text="表情連結長按訊息 → 應用程式 → 表情連結，取得訊息裡自訂表情的連結所有人 長按選單context"><header class="card-header"><h3 class="card-title"><code>表情連結</code></h3><p class="card-description">長按訊息 → 應用程式 → 表情連結，取得訊息裡自訂表情的連結</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><span>長按選單</span></li></ul></div></article><article class="card cmd" data-cat="context" data-text="貼圖連結長按訊息 → 應用程式 → 貼圖連結，取得可開啟的貼圖連結所有人 長按選單context"><header class="card-header"><h3 class="card-title"><code>貼圖連結</code></h3><p class="card-description">長按訊息 → 應用程式 → 貼圖連結，取得可開啟的貼圖連結</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><span>長按選單</span></li></ul></div></article><article class="card cmd" data-cat="context" data-text="AI 貓娘回覆長按訊息 → 應用程式 → AI 貓娘回覆，讓 AI 貓娘回覆這則訊息所有人 長按選單context"><header class="card-header"><h3 class="card-title"><code>AI 貓娘回覆</code></h3><p class="card-description">長按訊息 → 應用程式 → AI 貓娘回覆，讓 AI 貓娘回覆這則訊息</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><span>長按選單</span></li></ul></div></article></div><nav class="cat-nav" aria-label="上下頁"><a class="btn cat-nav-btn prev" href="#admin"><span class="cat-nav-dir">← 上一頁</span><span class="cat-nav-name">管理指令</span></a><a class="btn cat-nav-btn next" href="#info"><span class="cat-nav-dir">下一頁 →</span><span class="cat-nav-name">查看選單 /info</span></a></nav></section>
 <section id="info" class="doc-section"><h2>查看選單 /info</h2><p class="muted">只有用戶資訊、身份組資訊、伺服器資訊三項。</p><div class="grid"><article class="card cmd" data-cat="info" data-text="/info → 用戶資訊查看用戶資訊所有人member 不填查自己info"><header class="card-header"><h3 class="card-title"><code>/info → 用戶資訊</code></h3><p class="card-description">查看用戶資訊</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><code>member</code><span>不填查自己</span></li></ul></div></article><article class="card cmd" data-cat="info" data-text="/info → 身份組資訊查看身份組資訊所有人role 身份組info"><header class="card-header"><h3 class="card-title"><code>/info → 身份組資訊</code></h3><p class="card-description">查看身份組資訊</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><code>role</code><span>身份組</span></li></ul></div></article><article class="card cmd" data-cat="info" data-text="/info → 伺服器資訊查看伺服器資訊，頻道數不含類別類別另外列，下方按鈕看身份組列表所有人 直接開啟；身份組列表照位置排序、提及和人數，一頁20個可換頁info"><header class="card-header"><h3 class="card-title"><code>/info → 伺服器資訊</code></h3><p class="card-description">查看伺服器資訊（頻道數不含類別，類別另外列），下方按鈕看身份組列表（照位置排序、提及和人數，一頁 20 個可換頁）</p></header><div class="card-body"><span class="badge">所有人</span><ul class="params"><li><span>直接開啟</span></li></ul></div></article></div><nav class="cat-nav" aria-label="上下頁"><a class="btn cat-nav-btn prev" href="#context"><span class="cat-nav-dir">← 上一頁</span><span class="cat-nav-name">長按選單</span></a><a class="btn cat-nav-btn next" href="#manage-身份組"><span class="cat-nav-dir">下一頁 →</span><span class="cat-nav-name">管理面板 /manage → 身份組</span></a></nav></section>
@@ -336,8 +330,9 @@ code{color:var(--xh-accent)}
 <section id="manage-客服單" class="doc-section"><h2>管理面板 /manage → 客服單</h2><p class="muted">設定客服單、類別、發布面板和查看設定。</p><div class="grid"><article class="card cmd" data-cat="manage" data-text="/manage → 客服單 → 設定客服單設定客服單管理權限／面板授權 客服單分類、客服身份組、對話紀錄存不存、每人最多開幾張manage"><header class="card-header"><h3 class="card-title"><code>/manage → 客服單 → 設定客服單</code></h3><p class="card-description">設定客服單</p></header><div class="card-body"><span class="badge">管理權限／面板授權</span><ul class="params"><li><span>客服單分類、客服身份組、對話紀錄存不存、每人最多開幾張</span></li></ul></div></article><article class="card cmd" data-cat="manage" data-text="/manage → 客服單 → 新增客服類別新增客服類別管理權限／面板授權name 按鈕文字 staff_role 這個類別誰處理manage"><header class="card-header"><h3 class="card-title"><code>/manage → 客服單 → 新增客服類別</code></h3><p class="card-description">新增客服類別</p></header><div class="card-body"><span class="badge">管理權限／面板授權</span><ul class="params"><li><code>name</code><span>按鈕文字</span></li><li><code>staff_role</code><span>這個類別誰處理</span></li></ul></div></article><article class="card cmd" data-cat="manage" data-text="/manage → 客服單 → 客服類別列表客服類別列表管理權限／面板授權 看已有的客服類別manage"><header class="card-header"><h3 class="card-title"><code>/manage → 客服單 → 客服類別列表</code></h3><p class="card-description">客服類別列表</p></header><div class="card-body"><span class="badge">管理權限／面板授權</span><ul class="params"><li><span>看已有的客服類別</span></li></ul></div></article><article class="card cmd" data-cat="manage" data-text="/manage → 客服單 → 發布客服面板發布客服面板管理權限／面板授權 把開單按鈕發到頻道manage"><header class="card-header"><h3 class="card-title"><code>/manage → 客服單 → 發布客服面板</code></h3><p class="card-description">發布客服面板</p></header><div class="card-body"><span class="badge">管理權限／面板授權</span><ul class="params"><li><span>把開單按鈕發到頻道</span></li></ul></div></article><article class="card cmd" data-cat="manage" data-text="/manage → 客服單 → 查看客服設定查看客服設定管理權限／面板授權 看目前客服單設定manage"><header class="card-header"><h3 class="card-title"><code>/manage → 客服單 → 查看客服設定</code></h3><p class="card-description">查看客服設定</p></header><div class="card-body"><span class="badge">管理權限／面板授權</span><ul class="params"><li><span>看目前客服單設定</span></li></ul></div></article></div><nav class="cat-nav" aria-label="上下頁"><a class="btn cat-nav-btn prev" href="#manage-等級"><span class="cat-nav-dir">← 上一頁</span><span class="cat-nav-name">管理面板 /manage → 等級</span></a><a class="btn cat-nav-btn next" href="#variables"><span class="cat-nav-dir">下一頁 →</span><span class="cat-nav-name">訊息變數</span></a></nav></section>
 <section id="variables" class="doc-section"><h2>訊息變數</h2>
 <div class="accordion"><details class="accordion-item"><summary class="accordion-trigger">自動回覆、歡迎／離開／加成訊息可以用的變數<svg class="icon accordion-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.3586 7.8586A0.2 0.2 0 0 1 10.3586 8.1414L6 12.5" transform="rotate(90 8 8)"/></svg></summary><div class="accordion-content"><p><code>{usermention}</code> 提及用戶、<code>{user}</code> 帳號名、<code>{username}</code> 伺服器暱稱、<code>{servername}</code> 伺服器名稱、<code>{membercount}</code> 目前人數。</p></div></details></div>
-<nav class="cat-nav" aria-label="上下頁"><a class="btn cat-nav-btn prev" href="#manage-客服單"><span class="cat-nav-dir">← 上一頁</span><span class="cat-nav-name">管理面板 /manage → 客服單</span></a><span class="cat-nav-spacer"></span></nav></section>
+<nav class="cat-nav" aria-label="上下頁"><a class="btn cat-nav-btn prev" href="#manage-客服單"><span class="cat-nav-dir">← 上一頁</span><span class="cat-nav-name">管理面板 /manage → 客服單</span></a><a class="btn cat-nav-btn next" href="#privacy"><span class="cat-nav-dir">下一頁 →</span><span class="cat-nav-name">隱私權政策</span></a></nav></section>
 
+<nav class="cat-nav" id="commands-nav" aria-label="上下頁"><a class="btn cat-nav-btn prev" href="#home"><span class="cat-nav-dir">← 上一頁</span><span class="cat-nav-name">首頁</span></a><a class="btn cat-nav-btn next" href="#general"><span class="cat-nav-dir">下一頁 →</span><span class="cat-nav-name">一般指令</span></a></nav>
 </section>
 
 <section class="page policy" id="privacy">
@@ -416,7 +411,7 @@ code{color:var(--xh-accent)}
   <h2>7. 政策變更與聯絡方式</h2>
   <p>如果星期五的功能或資料處理方式有所變更，本政策也會隨之更新。更新後的內容會直接公布在本頁，並修改頁首的「最後更新」日期。建議你不定期回來查看最新版本；繼續使用星期五即表示你接受更新後的政策。</p>
   <p>對本政策或你的資料有任何問題、想要求刪除資料，請透過 Discord 聯絡星期五的擁有者。你可以在星期五的個人檔案或所在伺服器中找到擁有者的聯絡方式。</p>
-<nav class="cat-nav" aria-label="上下頁"><a class="btn cat-nav-btn prev" href="#home"><span class="cat-nav-dir">← 上一頁</span><span class="cat-nav-name">首頁</span></a><a class="btn cat-nav-btn next" href="#terms"><span class="cat-nav-dir">下一頁 →</span><span class="cat-nav-name">服務條款</span></a></nav>
+<nav class="cat-nav" aria-label="上下頁"><a class="btn cat-nav-btn prev" href="#variables"><span class="cat-nav-dir">← 上一頁</span><span class="cat-nav-name">訊息變數</span></a><a class="btn cat-nav-btn next" href="#terms"><span class="cat-nav-dir">下一頁 →</span><span class="cat-nav-name">服務條款</span></a></nav>
 </section>
 
 <section class="page policy" id="terms">
@@ -481,7 +476,7 @@ code{color:var(--xh-accent)}
   <h2>6. 條款變更</h2>
   <p>本條款可能隨功能調整而更新，變更後會直接更新本頁內容，並修改頁首的最後更新日期，不另行個別通知。</p>
   <p>條款更新後繼續使用星期五，即視為同意更新後的條款。若你不同意更新內容，請停止使用星期五，並將它從你的伺服器中移除。</p>
-<nav class="cat-nav" aria-label="上下頁"><a class="btn cat-nav-btn prev" href="#privacy"><span class="cat-nav-dir">← 上一頁</span><span class="cat-nav-name">隱私權政策</span></a><a class="btn cat-nav-btn next" href="#general"><span class="cat-nav-dir">下一頁 →</span><span class="cat-nav-name">一般指令</span></a></nav>
+<nav class="cat-nav" aria-label="上下頁"><a class="btn cat-nav-btn prev" href="#privacy"><span class="cat-nav-dir">← 上一頁</span><span class="cat-nav-name">隱私權政策</span></a><span class="cat-nav-spacer"></span></nav>
 </section>
 
 </main>
@@ -489,13 +484,18 @@ code{color:var(--xh-accent)}
 <script>
 var SECTIONS=Array.prototype.slice.call(document.querySelectorAll('.doc-section'));
 var CATS=SECTIONS.map(function(s){return s.id;});
-var q=document.getElementById('search'),empty=document.getElementById('empty'),progress=document.getElementById('cat-progress'),bookProgress=document.getElementById('book-progress'),bookMain=document.getElementById('book');
+var q=document.getElementById('search'),empty=document.getElementById('empty'),progress=document.getElementById('cat-progress'),bookProgress=document.getElementById('book-progress'),bookMain=document.getElementById('book'),commandsNav=document.getElementById('commands-nav');
+var CMDS=Array.prototype.slice.call(document.querySelectorAll('.cmd'));
+var CMD_TEXT=CMDS.map(function(c){return (c.dataset.text||'').toLowerCase().replace(/／/g,'/');});
 function catName(id){
   var h=document.getElementById(id).querySelector('h2');
   return h?h.textContent.trim():id;
 }
-var BOOK=[{hash:'home',name:'首頁',page:'home'},{hash:'privacy',name:'隱私權政策',page:'privacy'},{hash:'terms',name:'服務條款',page:'terms'}]
-  .concat(CATS.map(function(id){return {hash:id,name:catName(id),page:'commands',cat:id};}));
+/* 閱讀順序：首頁 → 指令總覽（全部）→ 各分類 → 隱私權政策 → 服務條款 */
+var BOOK=[{hash:'home',name:'首頁',page:'home'},{hash:'commands',name:'指令總覽',page:'commands',all:true}]
+  .concat(CATS.map(function(id){return {hash:id,name:catName(id),page:'commands',cat:id};}))
+  .concat([{hash:'privacy',name:'隱私權政策',page:'privacy'},{hash:'terms',name:'服務條款',page:'terms'}]);
+function bookIndex(hash){for(var i=0;i<BOOK.length;i++)if(BOOK[i].hash===hash)return i;return 0;}
 var currentBook=0,currentCat=CATS[0];
 function showPage(name){
   ['home','commands','privacy','terms'].forEach(function(p){
@@ -504,9 +504,15 @@ function showPage(name){
 }
 function showCat(id){
   currentCat=id;
-  document.querySelectorAll('.cmd').forEach(function(c){c.classList.remove('hidden');});
+  CMDS.forEach(function(c){c.classList.remove('hidden');});
   SECTIONS.forEach(function(s){s.classList.toggle('hidden',s.id!==id);});
-  document.querySelectorAll('.cat-nav').forEach(function(n){n.classList.remove('hidden');});
+  document.querySelectorAll('.cat-nav').forEach(function(n){n.classList.toggle('hidden',n===commandsNav);});
+  empty.classList.add('hidden');
+}
+function showAll(){
+  CMDS.forEach(function(c){c.classList.remove('hidden');});
+  SECTIONS.forEach(function(s){s.classList.remove('hidden');});
+  document.querySelectorAll('.cat-nav').forEach(function(n){n.classList.toggle('hidden',n!==commandsNav);});
   empty.classList.add('hidden');
 }
 function showBook(i){
@@ -514,13 +520,16 @@ function showBook(i){
   currentBook=i;
   var entry=BOOK[i];
   q.value='';
+  if(typeof topSearch!=='undefined'&&topSearch)topSearch.value='';
   showPage(entry.page);
-  if(entry.cat)showCat(entry.cat);
-  var label='第 '+(i+1)+' / '+BOOK.length+' 頁 · '+entry.name;
+  if(entry.all)showAll();
+  else if(entry.cat)showCat(entry.cat);
+  else document.querySelectorAll('.cat-nav').forEach(function(n){n.classList.toggle('hidden',n===commandsNav);});
+  var label='第 '+(i+1)+' / '+BOOK.length+' 頁 · '+entry.name+(entry.all?'（全部 '+CMDS.length+' 項）':'');
   bookProgress.textContent=label;
   progress.textContent=label;
   document.querySelectorAll('.drawer a[data-page]').forEach(function(a){
-    a.classList.toggle('active',a.dataset.page===entry.page);
+    a.classList.toggle('active',a.dataset.page===entry.hash);
   });
   document.querySelectorAll('.drawer a[data-cat]').forEach(function(a){
     a.classList.toggle('active',a.dataset.cat===entry.cat);
@@ -530,7 +539,7 @@ function showBook(i){
 }
 function route(){
   var hash=decodeURIComponent(location.hash.replace(/^#/,''))||'home';
-  if(hash==='commands'){showBook(3);return;}
+  if(hash==='commands'){showBook(bookIndex('commands'));return;}
   for(var i=0;i<BOOK.length;i++){
     if(BOOK[i].hash===hash){showBook(i);return;}
   }
@@ -539,11 +548,14 @@ function route(){
 window.addEventListener('hashchange',route);
 
 function apply(){
-  var kw=q.value.trim().toLowerCase();
-  if(!kw){showBook(currentBook);return;}
+  /* 大小寫不敏感；空白分多關鍵字（全部都要符合）；每個關鍵字開頭的 / 可打可不打 */
+  var tokens=q.value.toLowerCase().replace(/／/g,'/').trim().split(/\s+/)
+    .map(function(s){return s.replace(/^\/+/, '');})
+    .filter(function(s){return s.length>0;});
+  if(!tokens.length){showBook(currentBook);return;}
   var shown=0;
-  document.querySelectorAll('.cmd').forEach(function(c){
-    var ok=c.dataset.text.includes(kw);
+  CMDS.forEach(function(c,idx){
+    var ok=tokens.every(function(s){return CMD_TEXT[idx].includes(s);});
     c.classList.toggle('hidden',!ok);
     if(ok)shown++;
   });
@@ -557,21 +569,56 @@ function apply(){
 }
 q.addEventListener('input',apply);
 
-var burger=document.getElementById('burger'),drawer=document.getElementById('drawer'),overlay=document.getElementById('overlay');
-function setDrawer(open){
+var burger=document.getElementById('burger'),drawer=document.getElementById('drawer'),overlay=document.getElementById('overlay'),drawerClose=document.getElementById('drawer-close');
+var drawerMq=window.matchMedia('(max-width:1023px)');
+/* 抽屜在手機是彈窗（dialog），桌機是常駐側欄，aria 跟著切換 */
+function syncDrawer(){
+  var open=drawer.classList.contains('open');
+  if(drawerMq.matches){
+    drawer.setAttribute('role','dialog');
+    drawer.setAttribute('aria-modal',open?'true':'false');
+    drawer.setAttribute('aria-hidden',open?'false':'true');
+    drawer.inert=!open;
+  }else{
+    drawer.removeAttribute('role');
+    drawer.removeAttribute('aria-modal');
+    drawer.removeAttribute('aria-hidden');
+    drawer.inert=false;
+    if(open){drawer.classList.remove('open');overlay.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','打開選單');document.body.style.overflow='';}
+  }
+}
+function setDrawer(open,returnFocus){
+  var wasOpen=drawer.classList.contains('open');
   drawer.classList.toggle('open',open);
   overlay.classList.toggle('open',open);
   burger.setAttribute('aria-expanded',open?'true':'false');
   burger.setAttribute('aria-label',open?'關閉選單':'打開選單');
   document.body.style.overflow=open?'hidden':'';
+  if(!open&&drawer.contains(document.activeElement))document.activeElement.blur();
+  syncDrawer();
+  if(open&&drawerMq.matches)drawerClose.focus();
+  else if(!open&&wasOpen&&returnFocus!==false&&drawerMq.matches)burger.focus();
 }
 burger.addEventListener('click',function(){setDrawer(!drawer.classList.contains('open'));});
 overlay.addEventListener('click',function(){setDrawer(false);});
-document.getElementById('drawer-close').addEventListener('click',function(){setDrawer(false);});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')setDrawer(false);});
-drawer.querySelectorAll('a').forEach(function(a){
-  a.addEventListener('click',function(){setDrawer(false);});
+drawerClose.addEventListener('click',function(){setDrawer(false);});
+document.addEventListener('keydown',function(e){
+  if(!drawer.classList.contains('open')||!drawerMq.matches)return;
+  if(e.key==='Escape'){setDrawer(false);return;}
+  if(e.key!=='Tab')return;
+  var items=Array.prototype.slice.call(drawer.querySelectorAll('button,a[href],h3[tabindex],h4[tabindex]'))
+    .filter(function(el){return !el.closest('.hidden')&&el.getClientRects().length>0;});
+  if(!items.length)return;
+  var first=items[0],last=items[items.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
 });
+drawer.querySelectorAll('a').forEach(function(a){
+  a.addEventListener('click',function(){setDrawer(false,false);});
+});
+if(drawerMq.addEventListener)drawerMq.addEventListener('change',syncDrawer);
+window.addEventListener('resize',syncDrawer);
+syncDrawer();
 drawer.querySelectorAll('h3,h4').forEach(function(h){
   h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-expanded','true');
   function toggle(){
@@ -595,8 +642,7 @@ function updateToc(){
   var page=document.querySelector('.page.active'); if(!page){toc.innerHTML='';return;}
   var items=[];
   if(page.id==='commands'){
-    var sec=SECTIONS.filter(function(x){return !x.classList.contains('hidden');})[0];
-    if(sec)items=Array.prototype.slice.call(sec.querySelectorAll('.cmd:not(.hidden) .card-title'));
+    items=Array.prototype.slice.call(page.querySelectorAll('.doc-section:not(.hidden) .cmd:not(.hidden) .card-title'));
   }else if(page.id==='home'){
     items=Array.prototype.slice.call(page.querySelectorAll('.home-card strong'));
   }else{
@@ -617,12 +663,17 @@ showBook=function(i){oldShowBook(i);updateToc();};
 var oldApply=apply;
 apply=function(){oldApply();updateToc();};
 topSearch.addEventListener('input',function(){
-  if(!document.getElementById('commands').classList.contains('active'))showBook(3);
-  q.value=topSearch.value;apply();
+  var v=topSearch.value;
+  if(!document.getElementById('commands').classList.contains('active'))showBook(bookIndex('commands'));
+  q.value=v;topSearch.value=v;apply();
 });
 q.addEventListener('input',function(){topSearch.value=q.value;});
 document.addEventListener('keydown',function(e){
-  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();topSearch.focus();topSearch.select();}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
+    e.preventDefault();
+    if(drawerMq.matches){location.hash='commands';setTimeout(function(){q.focus();q.select();},0);}
+    else{topSearch.focus();topSearch.select();}
+  }
 });
 updateToc();
 </script>
